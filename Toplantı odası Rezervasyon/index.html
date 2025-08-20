@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konferans Odası Rezervasyon Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="screen">
+        <div class="header">
+            <span id="current-time"></span>
+            <div>⬤⬤⬤⬤</div>
+        </div>
+
+        <div class="main">
+            <div class="left">
+                <div class="status" id="room-status">MÜSAİT</div>
+                <h1>Conference Room A</h1>
+                <p>Mevcut Zaman: <span id="current-time-detail"></span></p>
+
+                <div class="duration-buttons">
+                    <button onclick="setDuration(15)">15m</button>
+                    <button onclick="setDuration(30)">30m</button>
+                    <button onclick="setDuration(60)">60m</button>
+                    <button onclick="setDuration('custom')">Daha Fazla</button>
+                </div>
+
+                <button onclick="openPopup()">Rezervasyon Ekle</button>
+
+                <div class="timeline-wrapper">
+                    <div class="timeline-hours"></div>
+                    <div class="timeline-events"></div>
+                    <div class="now-line" id="now-line"></div>
+                </div>
+
+                <h2>Bugünkü Rezervasyonlar</h2>
+                <div id="reservation-list"></div>
+                <button onclick="deleteTodayReservations()" class="delete-button">Bugünkü Rezervasyonları Sil</button>
+            </div>
+
+            <div class="right">
+                <h2>Oda Bilgisi</h2>
+                <p>Kapasite: 10 Kişi</p>
+                <p>Ekipman: Projektör, Beyaz Tahta, Wi-Fi</p>
+                <p>Konum: 2. Kat</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button onclick="showRoomInfo()">Oda Bilgisi</button>
+            <button onclick="reportIssue()">Sorun Bildir</button>
+            <button onclick="findAnotherRoom()">Başka Oda Bul</button>
+            <button onclick="showCalendar()">Takvimi Gör</button>
+        </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div class="popup hidden" id="popup">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closePopup()">×</span>
+            <h2 id="popup-title">Mesaj</h2>
+            <div id="popup-message"></div>
+            <button onclick="closePopup()" class="popup-ok-btn">Tamam</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
